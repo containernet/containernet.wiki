@@ -18,7 +18,7 @@ RUN	apt-get update && apt-get install -y \
 CMD ./my_entry_point.sh
 ```
 
-my_entry_point.sh
+my_entry_point.sh:
 ```bash
 #!/bin/bash
 
