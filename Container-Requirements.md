@@ -15,9 +15,6 @@ RUN	apt-get update && apt-get install -y \
 	net-tools \
 	iproute
 
-# set entry point for emulator gatekeeper
-ENV SON_EMU_CMD "echo Hello World!"
-
 CMD ./my_entry_point.sh
 ```
 
@@ -25,6 +22,8 @@ my_entry_point.sh
 ```bash
 #!/bin/bash
 
+echo "Starting the actual process ... "
 my-server-process &  # Mind the '&'
+echo "...done."
 
 ```
