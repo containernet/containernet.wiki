@@ -27,3 +27,13 @@ my-server-process &  # Mind the '&'
 echo "...done."
 
 ```
+
+## Container image compatibility
+
+| name | status | additional packages required
+|---|---|---|
+| `ubuntu:trusty` | works | none |
+| `ubuntu:xenial` | works | net-tools, iproute |
+| `cirros:latest` | broken (bash missing) |  |
+| `centos:latest` | works | net-tools |
+| `centos:centos6`| works (ping broken) | none |
