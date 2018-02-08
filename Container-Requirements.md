@@ -32,8 +32,8 @@ echo "...done."
 
 | name | status | additional packages required
 |---|---|---|
-| `ubuntu:trusty` | works | none |
+| `ubuntu:trusty` | works | |
 | `ubuntu:xenial` | works | net-tools, iproute |
 | `cirros:latest` | broken (bash missing) |  |
 | `centos:latest` | works | net-tools |
-| `centos:centos6`| works (ping broken) | none |
+| `centos:centos6`| works (ping broken) | |
