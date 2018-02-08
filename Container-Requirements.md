@@ -34,6 +34,6 @@ echo "...done."
 |---|---|---|
 | `ubuntu:trusty` | works | |
 | `ubuntu:xenial` | works | net-tools, iproute |
-| `cirros:latest` | broken (bash missing) |  |
+| `cirros:latest` | incompatible (bash missing) |  |
 | `centos:latest` | works | net-tools |
 | `centos:centos6`| works (ping broken) | |
