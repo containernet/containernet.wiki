@@ -144,7 +144,7 @@ in a default environment. For Containernet 2.0 to work without
 specifying credentials and specific interfaces the following has to be
 set up. Either the VM needs SSH login for user 'root' with password
 'containernet' or the SSH public key for user 'root' has to be added to
-the VMs authorized\_keys file.
+the VMs authorized_keys file.
 
 Also, modify the contents of */etc/network/interfaces* to include a
 defined *ens31* interface, as Containernet will add this as management
@@ -196,12 +196,12 @@ user.
 
 | Parameter                    | Type     | Description                                                     | Default           |
 |------------------------------|----------|-----------------------------------------------------------------|-------------------|
-| **cmd\_endpoint**            | String   | Specifies the libvirt endpoint to use.                          | "qemu             |
-| **mgmt\_dict**               | Dict     | Dict containing the configuration for the management network    |                   |
-| **mgmt\_dict\['name'\]**     | String   | Name of the libvirt management network                          | "mn.libvirt.mgmt" |
-| **mgmt\_dict\['ip'\]**       | String   | IP address of the bridge of the libvirt management network.     | "192.168.134.1"   |
-| **mgmt\_dict\['mac'\]**      | String   | MAC address of the bridge of the libvirt management network.    | None              |
-| **mgmt\_dict\['netmask'\]**  | String   | Netmask of the libvirt management network.                      | "255.255.255.0"   |
+| **cmd_endpoint**            | String   | Specifies the libvirt endpoint to use.                          | "qemu             |
+| **mgmt_dict**               | Dict     | Dict containing the configuration for the management network    |                   |
+| **mgmt_dict\['name'\]**     | String   | Name of the libvirt management network                          | "mn.libvirt.mgmt" |
+| **mgmt_dict\['ip'\]**       | String   | IP address of the bridge of the libvirt management network.     | "192.168.134.1"   |
+| **mgmt_dict\['mac'\]**      | String   | MAC address of the bridge of the libvirt management network.    | None              |
+| **mgmt_dict\['netmask'\]**  | String   | Netmask of the libvirt management network.                      | "255.255.255.0"   |
 
 
 
@@ -213,22 +213,22 @@ in addition to the Mininet node parameters.
 | Parameter                       | Type     | Description                                                                                                              | Default                  |
 |---------------------------------|----------|--------------------------------------------------------------------------------------------------------------------------|--------------------------|
 | **disk_image**                  |String    | Path to the disk image to be used for the LibvirtHost. If empty a domain with name *name* will be used                   |                          |
-| **domain\_name**                | String   | If this is set                                                                                                           |                          |
-| **use\_existing\_vm**           | Boolean  | Switch to override automatic detection of a defined domain should be used or a generated one. Not needed in most cases.  | False                    |
+| **domain_name**                | String   | If this is set                                                                                                           |                          |
+| **use_existing_vm**           | Boolean  | Switch to override automatic detection of a defined domain should be used or a generated one. Not needed in most cases.  | False                    |
 | **type**                        | String   | Used for the domain format string.                                                                                       | "kvm"                    |
 | **login**                       | Dict     | This will be passed to paramiko for authentication. If SSH-keys are setup properly this is not needed.                   |                          |
-| **domain\_xml**                 | String   | If this is defined the used XML description will be used to instantiate the domain. If this is a path in the filesystem  |                          |
-| **disk\_target\_dev**           | String   | Disk device string for the domain generation.                                                                            | "sda"                    |
-| **disk\_target\_driver\_name**  | String   | Disk device driver name.                                                                                                 | "qemu"                   |
-| **disk\_target\_driver\_type**  | String   | Disk device type string.                                                                                                 | "qcow2"                  |
-| **os\_arch**                    | String   | Architecture of the domain.                                                                                              | "x86\_64"                |
-| **os\_machine**                 | String   | Type of machine in libvirt context.                                                                                      | "pc"                     |
-| **os\_type**                    | String   | Defines hardware acceleration.                                                                                           | "hvm"                    |
+| **domain_xml**                 | String   | If this is defined the used XML description will be used to instantiate the domain. If this is a path in the filesystem  |                          |
+| **disk_target_dev**           | String   | Disk device string for the domain generation.                                                                            | "sda"                    |
+| **disk_target_driver_name**  | String   | Disk device driver name.                                                                                                 | "qemu"                   |
+| **disk_target_driver_type**  | String   | Disk device type string.                                                                                                 | "qcow2"                  |
+| **os_arch**                    | String   | Architecture of the domain.                                                                                              | "x86_64"                |
+| **os_machine**                 | String   | Type of machine in libvirt context.                                                                                      | "pc"                     |
+| **os_type**                    | String   | Defines hardware acceleration.                                                                                           | "hvm"                    |
 | **emulator**                    | String   | Path to the QEMU emulator binary for the used architecture.                                                              |                          |
 | **memory**                      | String   | Amount of maximum memory dedicated to this domain in MB.                                                                 | "1024"                   |
 | **currentMemory**               | String   | Amount of memory currently assigned to this domain in MB.                                                                | "1024"                   |
 | **features**                    | String   | Contains possible other features as an XML-string. Will be included in the domain features tag.                          | ""                       |
-| **additional\_devices**         | String   | Contains other devices as an XML-string. Will be included in the domain devices tag.                                     | ""                       |
+| **additional_devices**         | String   | Contains other devices as an XML-string. Will be included in the domain devices tag.                                     | ""                       |
 | **vcpu**                        | String   | Currently assigned vCPUs. Max. vCPUs are detected by Containernet.                                                       | "1"                      |
 
 
@@ -236,19 +236,19 @@ in addition to the Mininet node parameters.
 
 | Parameter                        | Type     | Description                                                                                                                                                                                                       | Default   |
 | ---------------------------------|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|
-| **transient\_disk**              | Boolean  | Disabled snapshotting and uses a transient disk instead. Currently not supported by qemu through libvirt.                                                                                                         | ""        |
+| **transient_disk**              | Boolean  | Disabled snapshotting and uses a transient disk instead. Currently not supported by qemu through libvirt.                                                                                                         | ""        |
 | **snapshot**                     | Boolean  | If True, will snapshot the domain before modifying it in any way.                                                                                                                                                 | True      |
-| **restore\_snapshot**            | Boolean  | If True, will restore the snapshot that was made before the domain was integrated into the network.                                                                                                               | True      |
-| **snapshot\_disk\_image\_path**  | String   | The path where the snapshot will be stored. If not defined it will be stored next to the disk image.                                                                                                              | None      |
-| **use\_sudo**                    | Boolean  | Will call \"sudo -s\" when starting a shell in the VM. This needs sudo properly setup to preserve the environment and be without password.                                                                        | False     |
-| **keep\_running**                | Boolean  | Will not terminate a domain when it is removed from the network.                                                                                                                                                  | False     |
-| **no\_check**                    | Boolean  | If True, Containernet will not check if the XML definition of the domain contains all needed features.                                                                                                            | False     |
-| **mgmt\_net\_at\_start**         | Boolean  | This option specifies if the management interface should be attached after the VM is started or already included in the original domain definition. If it is True, it will be included in the domain definition.  | True      |
-| **mgmt\_network**                | String   | Name used for the management network inside libvirt.                                                                                                                                                              |           |
-| **mgmt\_ip**                     | String   | This option specifies the ip of the host in the mangement network. If you specify this IP it is assumed that the host is using a static address.                                                                  | None      |
-| **mgmt\_mac**                    | String   | This option specifies the mac address of the host in the mangement network. Usually not needed.                                                                                                                   | None      |
-| **mgmt\_net\_attached**          | Boolean  | This option specifies if the management network is already attached. This will only work in combination with *mgmt\_ip*                                                                                           | False     |
-| **mgmt\_pci\_slot**              | String   | Set a custom PCI slot for the management network. Max: \"0x1F\".                                                                                                                                                  | "0x1F"    |
+| **restore_snapshot**            | Boolean  | If True, will restore the snapshot that was made before the domain was integrated into the network.                                                                                                               | True      |
+| **snapshot_disk_image_path**  | String   | The path where the snapshot will be stored. If not defined it will be stored next to the disk image.                                                                                                              | None      |
+| **use_sudo**                    | Boolean  | Will call \"sudo -s\" when starting a shell in the VM. This needs sudo properly setup to preserve the environment and be without password.                                                                        | False     |
+| **keep_running**                | Boolean  | Will not terminate a domain when it is removed from the network.                                                                                                                                                  | False     |
+| **no_check**                    | Boolean  | If True, Containernet will not check if the XML definition of the domain contains all needed features.                                                                                                            | False     |
+| **mgmt_net_at_start**         | Boolean  | This option specifies if the management interface should be attached after the VM is started or already included in the original domain definition. If it is True, it will be included in the domain definition.  | True      |
+| **mgmt_network**                | String   | Name used for the management network inside libvirt.                                                                                                                                                              |           |
+| **mgmt_ip**                     | String   | This option specifies the ip of the host in the mangement network. If you specify this IP it is assumed that the host is using a static address.                                                                  | None      |
+| **mgmt_mac**                    | String   | This option specifies the mac address of the host in the mangement network. Usually not needed.                                                                                                                   | None      |
+| **mgmt_net_attached**          | Boolean  | This option specifies if the management network is already attached. This will only work in combination with *mgmt_ip*                                                                                           | False     |
+| **mgmt_pci_slot**              | String   | Set a custom PCI slot for the management network. Max: \"0x1F\".                                                                                                                                                  | "0x1F"    |
 
 
 
@@ -296,8 +296,8 @@ class LXC(LibvirtHost):
 ```
 
 This will only add the bare minimum of functionality and specifics like
-snapshots should be turned off for *LXC*. Also, add the *no\_check*
-parameter, or override the check\_domain method of *LibvirtHost*. For
+snapshots should be turned off for *LXC*. Also, add the *no_check*
+parameter, or override the check_domain method of *LibvirtHost*. For
 libvirt related problems check <https://libvirt.org/drvlxc.html>.
 
 ### Adding a running VM that is reachable via SSH
@@ -329,7 +329,7 @@ qemu-img create -f qcow2 -o backing_file=/srv/images/ubuntu16.04.qcow2 /srv/imag
 And in Containernet use this call.
 
 ```python
-net.addLibvirtHost("vm1", ip='192.168.10.4', disk\_image="/srv/images/vm1.img", snapshot=False)
+net.addLibvirtHost("vm1", ip='192.168.10.4', disk_image="/srv/images/vm1.img", snapshot=False)
 ```
 
 This basically creates the snapshot preemptively. If you still want to
@@ -337,7 +337,7 @@ use snapshots you can omit the *snapshot=False*. Remember that using
 this setup or snapshots can dramatically decrease disk performance on
 non-SSD disks. Even with SSDs this can reduce throughput as multiple
 layers have to be traversed for disk access. If you opt to use this
-pattern, maybe you should utilize the *keep\_running* parameter, or else
+pattern, maybe you should utilize the *keep_running* parameter, or else
 Containernet will shut down the VM at termination.
 
 ### "Mapping\" Folders into Guests
@@ -359,7 +359,7 @@ system.
 ### Applying Resource Limits
 
 Resource limit should be applied through the *updateCpuLimit* method of
-*LibvirtHost*. The switch *use\_libvirt* can be used to apply the limits
+*LibvirtHost*. The switch *use_libvirt* can be used to apply the limits
 by settings cgroups manually or utilizing libvirt. This switch will be
 deprecated once a newer version of libvirt is supported that supports
 limiting the global quota.
