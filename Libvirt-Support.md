@@ -262,7 +262,7 @@ interface as shown and disable the snapshot feature. The described
 configuration will only work if the *LXC* container that is instantiated
 creates a SSH server that is reachable from the host.
 
-```xml
+```python
 class LXC(LibvirtHost):
     def __init__(self, name, **kwargs):
         DOMAIN_XML = """
