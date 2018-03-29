@@ -2,7 +2,6 @@
 
 Containernet 2.0 adds support to run full-featured VMs as hosts inside an emulated Containernet network. This is done by interfacing with `libvirt` to control the deployment of Qemu-based VMs. These features are available in a dedicated branch (`libvirt_support`) and are documented on this wiki page. VM integration should be considered as an experimental feature and feedback as well as contributions are very welcome.
 
----
 
 ## Example
 
@@ -50,7 +49,6 @@ if __name__ == '__main__':
     topology()
 ```
 
----
 
 ## Installation
 
@@ -196,7 +194,6 @@ set up using DHCP. With a custom name, the nodes will be instantiated in
 the specified libvirt network, this network will not be set up for the
 user.
 
-\centering
   Parameter                     Type     Description                                                    Default
   ----------------------------- -------- -------------------------------------------------------------- --------------------
   **cmd\_endpoint**             String   Specifies the libvirt endpoint to use.                         "qemu:///system\"
@@ -256,10 +253,6 @@ in addition to the Mininet node parameters.
   : Custom parameters for the instantiation of a *LibvirtHost*. Mininet
   node parameters are also available.[]{label="tab:libvirthost-params"}
 
-Examples for the parameters are provided in the following sections as
-well as in
-Section [\[sec:instantiation-methods\]](#sec:instantiation-methods){reference-type="ref"
-reference="sec:instantiation-methods"}.
 
 ### Creating a new Node Type
 
