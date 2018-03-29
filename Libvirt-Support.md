@@ -372,5 +372,3 @@ v1 = net.addLibvirtHost("vm1")
 v1.updateCpuLimit(cpu_quota=150000, cpu_period=100000, use_libvirt=False)
 ```
 
-[^1]: A general setup for CIFS/NFS is out of scope for this thesis. If
-    you want to use such a feature you have to set it up yourself.
