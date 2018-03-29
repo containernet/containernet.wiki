@@ -262,7 +262,7 @@ interface as shown and disable the snapshot feature. The described
 configuration will only work if the *LXC* container that is instantiated
 creates a SSH server that is reachable from the host.
 
-``` {.python language="Python"}
+```xml
 class LXC(LibvirtHost):
     def __init__(self, name, **kwargs):
         DOMAIN_XML = """
@@ -307,7 +307,7 @@ example, IP address "192.168.122.103\" you can use the following pattern
 to add it to Containernet. This can drastically increase the speed of
 domain integration.
 
-``` {.python language="Python"}
+```python
 net.addLibvirtHost("mn.vm2", domain_name="vm2", ip='192.168.10.4', mgmt_ip="192.168.122.103", mgmt_net_attached=True)
 ```
 
@@ -322,13 +322,13 @@ define a backingfile for a domain in libvirt. This example creates a new
 image file for a disk at */srv/images/ubuntu16.04.qcow2*. All changes
 will be written to */srv/images/vm1.img*.
 
-``` {language="Bash"}
+```sh
 qemu-img create -f qcow2 -o backing_file=/srv/images/ubuntu16.04.qcow2 /srv/images/vm1.img
 ```
 
 And in Containernet use this call.
 
-``` {.python language="Python"}
+```python
 net.addLibvirtHost("vm1", ip='192.168.10.4', disk\_image="/srv/images/vm1.img", snapshot=False)
 ```
 
@@ -348,7 +348,7 @@ simple function to move files into a VM and later extract them. For
 example, to move the files from */tmp/vm1)* to the */home/vm1* folder on
 the guest, you have to setup the guest like this.
 
-``` {.python language="Python"}
+```python
 net.addLibvirtHost("vm1", ip="192.168.10.4", privateDirs=[("/tmp/vm1", "/home/vm1")])
 ```
 
@@ -367,7 +367,7 @@ limiting the global quota.
 The following snippet utilizes the compatibility switch for Ubuntu 16.04
 that enables a global limit. It sets the CPU quota to 150%.
 
-``` {.python language="Python"}
+```python
 v1 = net.addLibvirtHost("vm1")
 v1.updateCpuLimit(cpu_quota=150000, cpu_period=100000, use_libvirt=False)
 ```
