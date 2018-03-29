@@ -194,24 +194,22 @@ set up using DHCP. With a custom name, the nodes will be instantiated in
 the specified libvirt network, this network will not be set up for the
 user.
 
-  Parameter                     Type     Description                                                    Default
-  ----------------------------- -------- -------------------------------------------------------------- --------------------
-  **cmd\_endpoint**             String   Specifies the libvirt endpoint to use.                         "qemu:///system\"
-  **mgmt\_dict**                Dict     Dict containing the configuration for the management network   
-  **mgmt\_dict\['name'\]**      String   Name of the libvirt management network                         "mn.libvirt.mgmt\"
-  **mgmt\_dict\['ip'\]**        String   IP address of the bridge of the libvirt management network.    "192.168.134.1\"
-  **mgmt\_dict\['mac'\]**       String   MAC address of the bridge of the libvirt management network.   None
-  **mgmt\_dict\['netmask'\]**   String   Netmask of the libvirt management network.                     "255.255.255.0\"
+| Parameter                    | Type     | Description                                                     | Default           |
+|------------------------------|----------|-----------------------------------------------------------------|-------------------|
+| **cmd\_endpoint**            | String   | Specifies the libvirt endpoint to use.                          | "qemu             |
+| **mgmt\_dict**               | Dict     | Dict containing the configuration for the management network    |                   |
+| **mgmt\_dict\['name'\]**     | String   | Name of the libvirt management network                          | "mn.libvirt.mgmt\"|
+| **mgmt\_dict\['ip'\]**       | String   | IP address of the bridge of the libvirt management network.     | "192.168.134.1\"  |
+| **mgmt\_dict\['mac'\]**      | String   | MAC address of the bridge of the libvirt management network.    | None              |
+| **mgmt\_dict\['netmask'\]**  | String   | Netmask of the libvirt management network.                      | "255.255.255.0    |
 
-  : All parameters added to the instantiation of Containernet. Mininet
-  parameters are also available.[]{label="tab:containernet-params"}
+
 
 ### LibvirtHost Custom Parameters
 
 These are the possible parameters that can be passed to a *LibvirtHost*
 in addition to the Mininet node parameters.
 
-\centering
   Parameter                        Type      Description                                                                                                                                                                                                                            Default
   -------------------------------- --------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------
   **disk\_image**                  String    Path to the disk image to be used for the LibvirtHost. If empty a domain with name *name* will be used, unless domain\_name is set                                                                                                     "\"
@@ -233,7 +231,8 @@ in addition to the Mininet node parameters.
   **additional\_devices**:         String    Contains other devices as an XML-string. Will be included in the domain devices tag.                                                                                                                                                   "\"
   **vcpu**                         String    Currently assigned vCPUs. Max. vCPUs are detected by Containernet.                                                                                                                                                                     "1\"
 
-\centering
+
+
   Parameter                         Type      Description                                                                                                                                                                                                        Default
   --------------------------------- --------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ ----------
   **transient\_disk**               Boolean   Disabled snapshotting and uses a transient disk instead. Currently not supported by qemu through libvirt.                                                                                                          "\"
@@ -250,8 +249,6 @@ in addition to the Mininet node parameters.
   **mgmt\_net\_attached**           Boolean   This option specifies if the management network is already attached. This will only work in combination with *mgmt\_ip*                                                                                            False
   **mgmt\_pci\_slot**               String    Set a custom PCI slot for the management network. Max: \"0x1F\".                                                                                                                                                   \"0x1F\"
 
-  : Custom parameters for the instantiation of a *LibvirtHost*. Mininet
-  node parameters are also available.[]{label="tab:libvirthost-params"}
 
 
 ### Creating a new Node Type
