@@ -25,3 +25,13 @@ and
 ```python
  port_bindings={8888:80}
 ```
+
+More complex examples (using UDP):
+
+```python
+ports=[(1111, 'udp'), 2222]
+
+port_bindings={'1111/udp': 4567, 2222: None}
+```
+
+see also: https://docker-py.readthedocs.io/en/1.7.0/port-bindings/
