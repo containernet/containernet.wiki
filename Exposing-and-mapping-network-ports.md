@@ -1,7 +1,12 @@
 If you want to expose and map network ports to the host machine using the Docker's management network, do:
 
 ```python
-d1 = net.addDocker('d1', ip='10.0.0.251', dimage="ubuntu:trusty", ports=[9999], port_bindings={9999:9999}, publish_all_ports=True)
+d1 = net.addDocker('d1',
+                   ip='10.0.0.251',
+                   dimage="ubuntu:trusty",
+                   ports=[80, 9999],
+                   port_bindings={80:80, 9999:9999},
+                   publish_all_ports=True)
 ```
 
 Note:
