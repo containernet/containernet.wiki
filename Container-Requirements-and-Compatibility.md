@@ -55,4 +55,4 @@ We are always looking for example container images that use other base images, e
 1. Add your Dockerfile to the test topology [`containernet_container_test.py`](https://github.com/containernet/containernet/blob/master/examples/containernet_container_test.py) (`addDocker`, `addLink`, `net.ping`).
 1. Run `sudo python containernet_container_test.py` to finally check your image.
 1. Create a pull request with your changes.
-1. (Ask me for a beer if we meet at a conference or workshop ;-).)
+1. (Ask me for a beer if we meet at a conference or workshop ;-))
