@@ -44,3 +44,15 @@ The following base images have been tested with Containernet:
 | `centos:6`| works | net-tools, iputils |
 | `centos:7` | works | net-tools, iputils-ping |
 | `cirros:latest` | incompatible (bash missing) |  |
+
+### Call for contributions
+
+We are always looking for example container images that use other base images, e.g., other distributions or versions. To  test and contribute your example container image, follow these steps:
+
+1. Create `Dockerfile.distro.version` [here]()
+1. Extend your Dockerfile to automatically install everything needed to make the created image compatible to Containernet, e.g., install `net-tools, iproute, iputils-ping`. The Dockerfile has to end with `CMD /bin/bash`.
+1. Add your Dockerfile to [`build.sh`]() and run it
+1. Add your Dockerfile to the test topology [`containernet_container_test.py`]() (`addDocker`, `addLink`, `net.ping`)
+1. Run `sudo python containernet_container_test.py` to finally check your image
+1. Create a pull request with your changes
+1. (and ask me for a beer if we meet at a conference or workshop ;-))
