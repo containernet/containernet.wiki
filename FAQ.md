@@ -1,0 +1,43 @@
+## What is the purpose of this page?
+
+This page contains a collection of questions and answers that appeared, e.g., in the project Gitter support channel. It is a try to make the results more persistent and easier to find for other users.
+
+---
+
+## How do I manually set MAC addresses?
+
+### For the first (default) interface of a container?
+
+```python
+d2 = net.addDocker('d2', ip='10.0.0.252', mac="00:00:00:00:00:02", dimage="ubuntu:trusty")
+```
+
+### For additional interfaces of a container?
+
+```python
+net.addLink(d1, s2, params1={"ip": "192.168.1.1/24"}, addr1="00:00:00:00:00:01”)
+```
+
+---
+
+## How do I expose multiple ports of a container?
+
+Say you want to export `2222/TCP` and `4567/UDP` mapped to `1111/UDP`, do:
+
+```python
+d1 = net.addDocker('d1', ip='10.0.0.251', dimage="ubuntu:trusty",
+                   ports=[(1111, 'udp'), 2222],
+                   port_bindings={
+                       '1111/udp': 4567,
+                       2222: 2222
+})
+```
+
+---
+
+## How do I add shared volumes to my experiment's containers?
+
+```python
+d1 = net.addDocker('d1', ip='10.0.0.251', dimage="ubuntu:trusty",
+                   volumes=["/host/directory:/container/directory”)
+```
