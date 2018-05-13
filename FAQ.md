@@ -33,6 +33,8 @@ d1 = net.addDocker('d1', ip='10.0.0.251', dimage="ubuntu:trusty",
 })
 ```
 
+Also see [this page](https://github.com/containernet/containernet/wiki/Exposing-and-mapping-network-ports).
+
 ---
 
 ### How do I add shared volumes to my experiment's containers?
