@@ -1,6 +1,6 @@
 ### What is the purpose of this page?
 
-This page contains a collection of questions and answers that appeared, e.g., in the project Gitter support channel. It is a try to make the results more persistent and easier to find for other users.
+This page contains a collection of questions and answers that appeared, e.g., in the project's [Gitter support channel](https://gitter.im/containernet/Lobby). It is a try to make the results more persistent and easier to find for other users.
 
 ---
 
