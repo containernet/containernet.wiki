@@ -43,3 +43,15 @@ Also see [this page](https://github.com/containernet/containernet/wiki/Exposing-
 d1 = net.addDocker('d1', ip='10.0.0.251', dimage="ubuntu:trusty",
                    volumes=["/host/directory:/container/directory”)
 ```
+
+---
+
+### How to limit the max. memory of containers?
+
+```python
+d1 = net.addDocker('d1', 
+    ip='10.0.0.251’,
+    dimage="ubuntu:trusty”,
+    mem_limit='512m', 
+    memswap_limit='1024m')
+```
