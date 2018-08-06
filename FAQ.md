@@ -64,5 +64,5 @@ d1 = net.addDocker('d1',
 d1 = net.addDocker('d1', 
         ip='10.0.0.251’,
         dimage="ubuntu:trusty”,
-        environment={"var1": "value1", var2: 5})
+        environment={"var1": "value1", "var2": 5})
 ```
