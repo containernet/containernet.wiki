@@ -55,3 +55,14 @@ d1 = net.addDocker('d1',
     mem_limit='512m', 
     memswap_limit='1024m')
 ```
+
+---
+
+### How do I pass environment variables to containers?
+
+```python
+d1 = net.addDocker('d1', 
+        ip='10.0.0.251’,
+        dimage="ubuntu:trusty”,
+        environment={"var1": "value1", var2: 5})
+```
