@@ -5,7 +5,7 @@ Containers that should be executed within containernet need to fulfill the follo
 * `ping` installed (e.g., Ubuntu `iputils-ping` package)
 * The main entry point script **must not** block the shell.
 
-~~The container should **not** have an `ENTRYPOINT` definition. This would break Containernet's runtime configuration mechanisms. The process that should be started after the emulator has configured everything can be defined in a custom entry point script.~~~
+~~The container should **not** have an `ENTRYPOINT` definition. This would break Containernet's runtime configuration mechanisms. The process that should be started after the emulator has configured everything can be defined in a custom entry point script.~~
 
 - [PR#104](https://github.com/containernet/containernet/pull/104) adds support for `ENTRYPOINT` fields in the Dockerfile.
 
