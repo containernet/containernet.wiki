@@ -1,5 +1,6 @@
 Containers that should be executed within containernet need to fulfill the following requirements:
 
+* `bash` installed (for Alpine Linux based images, `apk add bash`)
 * `ifconfig` installed (e.g., Ubuntu `net-tools` package)
 * `ip` installed (e.g., Ubuntu `iproute` package)
 * `ping` installed (e.g., Ubuntu `iputils-ping` package)
