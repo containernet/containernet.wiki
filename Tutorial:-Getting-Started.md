@@ -41,3 +41,171 @@ info('*** Stopping network')
 net.stop()
 ```
 You can find this topology in [containernet/examples/containernet_example.py](https://github.com/containernet/containernet/tree/master/examples/containernet_example.py).
+As you can see the example creates a topology with two Hosts represented by Docker containers and two switches.
+
+First a Containernet object is instantiated and a Controller is added:
+
+```python
+net = Containernet(controller=Controller)
+info('*** Adding controller\n')
+net.addController('c0')
+info('*** Adding docker containers\n')
+```
+Next the containers are added, with host ips '10.0.0.251' and '10.0.0.252' and the standard image "ubuntu:trusty".
+```python
+d1 = net.addDocker('d1', ip='10.0.0.251', dimage="ubuntu:trusty")
+d2 = net.addDocker('d2', ip='10.0.0.252', dimage="ubuntu:trusty")
+```
+Next we add switches...
+```python
+s1 = net.addSwitch('s1')
+s2 = net.addSwitch('s2')
+```
+... and Links.
+```python
+net.addLink(d1, s1)
+net.addLink(s1, s2, cls=TCLink, delay='100ms', bw=1)
+net.addLink(s2, d2)
+```
+The network is now set up. It only needs to be started:
+```python
+net.start()
+```
+After that connectivity between hosts can be tested by ping:
+```python
+net.ping([d1, d2])
+```
+At last the CLI can be started:
+```python
+CLI(net)
+```
+Run this example ```python containernet_example.py```. After the pings the CLI will be available.
+You can run a command on every host. The syntax is: ```<hostname> <command>```. For example:
+```sh
+containernet> d1 ping 10.0.0.252
+PING 10.0.0.252 (10.0.0.252) 56(84) bytes of data.
+64 bytes from 10.0.0.252: icmp_seq=1 ttl=64 time=0.049 ms
+64 bytes from 10.0.0.252: icmp_seq=2 ttl=64 time=0.086 ms
+64 bytes from 10.0.0.252: icmp_seq=3 ttl=64 time=0.092 ms
+^C
+--- 10.0.0.252 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2045ms
+rtt min/avg/max/mdev = 0.049/0.075/0.092/0.021 ms
+```
+You can also use the hostnames defined in script: ```d1 ping d2```
+
+Type ```help``` for more.
+If you open another terminal and run ```docker ps``` and ```docker container ls``` while the script is running you will see the created containers and processes.
+```sh
+$ sudo docker ps
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+199a7c75f0ae        ubuntu:trusty       "/bin/bash"         7 minutes ago       Up 7 minutes                            mn.d2
+43249fb41ed1        ubuntu:trusty       "/bin/bash"         7 minutes ago       Up 7 minutes                            mn.d1
+
+$ sudo docker container ls
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+199a7c75f0ae        ubuntu:trusty       "/bin/bash"         29 seconds ago      Up 26 seconds                           mn.d2
+43249fb41ed1        ubuntu:trusty       "/bin/bash"         32 seconds ago      Up 29 seconds                           mn.d1
+```
+"mn" stands for Mininet.
+Use command ```exit``` to close the CLI and clean up all containers:
+```sh
+containernet> exit
+*** Stopping network*** Stopping 1 controllers
+c0 
+*** Stopping 3 links
+...
+*** Stopping 2 switches
+s1 s2 
+*** Stopping 2 hosts
+d1 d2 
+*** Done
+*** Removing NAT rules of 0 SAPs
+```
+By enter ```docker ps -a``` and ```docker container ls -a``` again you will see that, all containers and docker processes are removed. If you don't terminate Containernet properly or an error occurs during execution, there would be remains, that could bug the execution of scripts in future. To clean them up enter ```sudo mn -c```.
+
+Let's modify our script add an iperf function call after the ping, to test the bandwidth between d1 and d2:
+```python
+net.ping([d1, d2])
+net.iperf([d1, d2])
+```
+As function mininet.net.Mininet.ping uses the bash command ping, function mininet.net.Mininet.iperf uses iperf.
+Executing the script gives an error:
+```python
+*** Adding controller
+*** Adding docker containers
+d1: kwargs {'ip': '10.0.0.251'}
+d1: update resources {'cpu_quota': -1}
+d2: kwargs {'ip': '10.0.0.252'}
+d2: update resources {'cpu_quota': -1}
+*** Adding switches
+*** Creating links
+(1.00Mbit 100ms delay) (1.00Mbit 100ms delay) (1.00Mbit 100ms delay) (1.00Mbit 100ms delay) *** Starting network
+*** Configuring hosts
+d1 d2 
+*** Starting controller
+c0 
+*** Starting 2 switches
+s1 (1.00Mbit 100ms delay) s2 (1.00Mbit 100ms delay) ...(1.00Mbit 100ms delay) (1.00Mbit 100ms delay) 
+*** Testing connectivity
+d1 -> d2 
+d2 -> d1 
+*** Results: 0% dropped (2/2 received)
+*** Iperf: testing TCP bandwidth between d1 and d2 
+Traceback (most recent call last):
+  File "containernet_example.py", line 29, in <module>
+    net.iperf([d1, d2])
+  File "build/bdist.linux-x86_64/egg/mininet/net.py", line 928, in iperf
+  File "build/bdist.linux-x86_64/egg/mininet/util.py", line 655, in waitListening
+Exception: Could not find telnet
+```
+The containers must have iperf, telnet and telnetd installed, which is not included in the used Docker image.
+As mentioned above, in such case first we have to clean up with ```sudo mn -c```.
+Let's create our own Docker image which will contain what is needed. If you are not familiar with Docker, maybe first you want to checkout the according [Get Started Article](https://docs.docker.com/get-started/). Short summary of what to do: first we create a "Dockerfile", which some kind of descriptor of the image to create. Then from this Dockerfile we create the image and modify our script to use it. Our Dockerfile:
+```
+# parent image
+FROM ubuntu:trusty
+
+# install needed packages
+RUN apt-get update && apt-get install -y \
+    net-tools \
+    iputils-ping \
+    iproute2 \
+    telnet telnetd \
+    iperf
+
+# run bash interpreter
+CMD /bin/bash
+```
+Save this in a file named "Dockerfile.iperf" (in a folder named example-containers/) and create image:
+```sh
+sudo docker build --tag=iperf_test -f example-containers/Dockerfile.iperf example-containers/
+```
+In the script modify the addDocker function call by changing the dimage argument.
+```python
+d1 = net.addDocker('d1', ip='10.0.0.251', dimage="iperf_test:latest")
+d2 = net.addDocker('d2', ip='10.0.0.252', dimage="iperf_test:latest")
+```
+And run the script again:
+```sh
+$ sudo python containernet_example.py 
+[...]
+*** Iperf: testing TCP bandwidth between d1 and d2 
+*** Results: ['60.8 Gbits/sec', '60.9 Gbits/sec']
+*** Running CLI
+*** Starting CLI:
+containernet> 
+```
+Works. Let's modify one of the links, by changing its bandwidth:
+```python
+net.addLink(s1, s2, cls=TCLink, delay='100ms', bw=0.5)
+```
+```sh
+$ sudo python containernet_example.py
+[...]
+*** Iperf: testing TCP bandwidth between d1 and d2 
+*** Results: ['57.6 Gbits/sec', '57.7 Gbits/sec']
+*** Running CLI
+*** Starting CLI:
+containernet> 
+```
