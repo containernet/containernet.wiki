@@ -253,5 +253,121 @@ TCP window size: 85.3 KByte (default)
 containernet>
 ```
 
-## Client Server Example
-Following 
+## Client-Server Example
+We create two containers, a client and a server. The server contains a python script using Flask. The client uses curl two call the server.
+
+**Server:**
+
+All stored in a separate file
+```sh
+webserver_curl/
+├── app.py
+├── Dockerfile.server
+└── requirements.txt
+```
+**Dockerfile:**
+```
+# Use an official Python runtime as a parent image
+FROM python:2.7-slim
+
+# Set the working directory to /app
+WORKDIR /app
+
+# Copy the current directory contents into the container at /app
+COPY . /app
+
+# Install any needed packages
+RUN apt-get update && apt-get install -y \
+    net-tools \
+    iputils-ping \
+    iproute2 \
+    curl
+# Install needed python packages specified in requirements.txt
+RUN pip install -r requirements.txt
+
+CMD ["python", "app.py"]
+```
+
+**app.py**
+```python
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def hello1():
+    return "0\n"
+
+@app.route("/<arg>")
+def hello(arg=0):
+    try:
+        arg = int(arg)
+        arg += 1
+    except ValueError:
+        pass
+    return str(arg) + "\n"
+
+if __name__ == "__main__":
+    app.run(host='0.0.0.0', port=80)
+```
+And the requirements.txt with only one requirement - Flask.
+
+**Client:**
+
+**Dockerfile**
+```docker
+FROM ubuntu:trusty
+
+RUN apt-get update && apt-get install -y \
+    net-tools \
+    iputils-ping \
+    iproute2 \
+    curl
+
+CMD /bin/bash
+```
+Build images:
+```sh
+$ docker build --tag=server_example -f webserver_curl/Dockerfile.server webserver_curl/
+[...]
+$ docker build --tag=curl_example -f example_containers/Dockerfile.curl example_containers/
+```
+
+The python script is very similar to the first example:
+```python
+#!/usr/bin/python
+from mininet.net import Containernet
+from mininet.node import Controller
+from mininet.cli import CLI
+from mininet.link import TCLink
+from mininet.log import info, setLogLevel
+setLogLevel('info')
+
+net = Containernet(controller=Controller)
+info('*** Adding controller\n')
+net.addController('c0')
+info('*** Adding docker containers\n')
+server = net.addDocker('server', ip='10.0.0.251',
+                       ports=[80], port_bindings={80: 80},
+                       dcmd="python app.py",
+                       dimage="server_example:latest")
+client = net.addDocker('client', ip='10.0.0.252', dimage="curl_example:latest")
+info('*** Adding switches\n')
+s1 = net.addSwitch('s1')
+s2 = net.addSwitch('s2')
+info('*** Creating links\n')
+net.addLink(server, s1)
+net.addLink(s1, s2, cls=TCLink, delay='100ms', bw=1)
+net.addLink(s2, client)
+info('*** Starting network\n')
+net.start()
+info('*** Running CLI\n')
+CLI(net)
+info('*** Stopping network')
+net.stop()
+```
+Note the following changes:
+- of course we change the dimage argument
+- publish port 80 ```ports=[80]```
+- and bind it to the outer port 80 port_bindings={80: 80}
+- argument dcmd="python app.py" make the server start after setting up the container, default is /bin/bash
