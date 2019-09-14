@@ -95,6 +95,8 @@ rtt min/avg/max/mdev = 0.049/0.075/0.092/0.021 ms
 You can also use the hostnames defined in script: ```d1 ping d2```
 
 Type ```help``` for more.
+
+### Interaction with Docker
 If you open another terminal and run ```docker ps``` and ```docker container ls``` while the script is running you will see the created containers and processes.
 ```sh
 $ sudo docker ps
@@ -124,6 +126,7 @@ d1 d2
 ```
 By enter ```docker ps -a``` and ```docker container ls -a``` again you will see that, all containers and docker processes are removed. If you don't terminate Containernet properly or an error occurs during execution, there would be remains, that could bug the execution of scripts in future. To clean them up enter ```sudo mn -c```.
 
+### Case of error during execution
 Let's modify our script add an iperf function call after the ping, to test the bandwidth between d1 and d2:
 ```python
 net.ping([d1, d2])
@@ -161,6 +164,8 @@ Exception: Could not find telnet
 ```
 The containers must have iperf, telnet and telnetd installed, which is not included in the used Docker image.
 As mentioned above, in such case first we have to clean up with ```sudo mn -c```.
+
+## Custom image
 Let's create our own Docker image which will contain what is needed. If you are not familiar with Docker, maybe first you want to checkout the according [Get Started Article](https://docs.docker.com/get-started/). Short summary of what to do: first we create a "Dockerfile", which some kind of descriptor of the image to create. Then from this Dockerfile we create the image and modify our script to use it. Our Dockerfile:
 ```
 # parent image
@@ -196,10 +201,11 @@ $ sudo python containernet_example.py
 *** Starting CLI:
 containernet> 
 ```
-Works. Let's modify one of the links, by changing its bandwidth:
+It works. Let's modify one of the links, by changing its bandwidth:
 ```python
 net.addLink(s1, s2, cls=TCLink, delay='100ms', bw=0.5)
 ```
+Which will lead to the following results:
 ```sh
 $ sudo python containernet_example.py
 [...]
@@ -208,4 +214,41 @@ $ sudo python containernet_example.py
 *** Running CLI
 *** Starting CLI:
 containernet> 
+```
+## Blocked command line and multiple terminals
+If you try to use iperf from command line, you will notice, that activating the iperf server blocks the terminal:
+```sh
+containernet> d1 iperf -s
+------------------------------------------------------------
+Server listening on TCP port 5001
+TCP window size: 85.3 KByte (default)
+------------------------------------------------------------
+```
+So you are not able to start iperf on the client. This can happen with many other command line tools. But it is possible to access the docker container directly from a second terminal:
+```sh
+$ sudo docker exec -it mn.d2 /bin/bash
+root@d2:/# iperf -c 10.0.0.251
+------------------------------------------------------------
+Client connecting to 10.0.0.251, TCP port 5001
+TCP window size: 85.3 KByte (default)
+------------------------------------------------------------
+[  3] local 10.0.0.252 port 42452 connected with 10.0.0.251 port 5001
+[ ID] Interval       Transfer     Bandwidth
+[  3]  0.0-10.0 sec  71.3 GBytes  61.3 Gbits/sec
+```
+Or directly with ```$ sudo docker exec -it mn.d2 iperf -c 10.0.0.251```.  
+In case of iperf you can use the ```-D``` argument, to run iperf in daemon mode:
+```sh
+containernet> d1 iperf -s -D
+Running Iperf Server as a daemon
+The Iperf daemon process ID : 41
+containernet> d2 iperf -c d1
+------------------------------------------------------------
+Client connecting to 10.0.0.251, TCP port 5001
+TCP window size: 85.3 KByte (default)
+------------------------------------------------------------
+[  3] local 10.0.0.252 port 42468 connected with 10.0.0.251 port 5001
+[ ID] Interval       Transfer     Bandwidth
+[  3]  0.0-10.0 sec  71.2 GBytes  61.1 Gbits/sec
+containernet>
 ```
