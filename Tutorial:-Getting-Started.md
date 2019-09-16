@@ -170,7 +170,7 @@ Let's create our own Docker image which will contain what is needed. If you are 
 Docker containers used in Containernet must fullfill [certain requirements](https://github.com/containernet/containernet/wiki/Container-Requirements-and-Compatibility). It has to have following packages installed:
 - net-tools
 - iputils-ping
-- iproute2
+- iproute2  
 Our Dockerfile:
 ```
 # parent image
