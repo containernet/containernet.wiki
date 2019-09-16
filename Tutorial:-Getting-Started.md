@@ -367,7 +367,7 @@ info('*** Stopping network')
 net.stop()
 ```
 Note the following changes:
-- of course we change the dimage argument
-- publish port 80 ```ports=[80]```
-- and bind it to the outer port 80 port_bindings={80: 80}
-- argument dcmd="python app.py" make the server start after setting up the container, default is /bin/bash
+- of course we change the dimage argument to use the created images
+- keyword argument: ```ports=[80]``` , list of ports to publish, in this case with only one element 80
+- keyword argument: ```port_bindings={80: 80}```
+- argument dcmd="python app.py" make the server start after setting up the container, default is /bin/bash without this argument you will have to start the server manually
