@@ -171,7 +171,6 @@ Docker containers used in Containernet must fullfill [certain requirements](http
 - net-tools
 - iputils-ping
 - iproute2
-And for using iperf we also install telnet telnetd and iperf.
 Our Dockerfile:
 ```
 # parent image
