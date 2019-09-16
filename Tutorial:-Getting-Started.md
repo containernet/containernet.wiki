@@ -296,10 +296,12 @@ app = Flask(__name__)
 
 @app.route("/")
 def hello1():
+    # returns 0
     return "0\n"
 
 @app.route("/<arg>")
 def hello(arg=0):
+    # returns arg+1
     try:
         arg = int(arg)
         arg += 1
