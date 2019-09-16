@@ -361,6 +361,8 @@ net.addLink(s1, s2, cls=TCLink, delay='100ms', bw=1)
 net.addLink(s2, client)
 info('*** Starting network\n')
 net.start()
+info('\nclient.cmd("time curl 10.0.0.251:80/9999"):\n')
+info(client.cmd("time curl 10.0.0.251:80/9999") + "\n")
 info('*** Running CLI\n')
 CLI(net)
 info('*** Stopping network')
@@ -371,3 +373,26 @@ Note the following changes:
 - keyword argument: ```ports=[80]``` , list of ports to publish, in this case with only one element 80
 - keyword argument: ```port_bindings={80: 80}```
 - argument ```dcmd="python app.py"``` make the server start after setting up the container, default is /bin/bash, without this argument you will have to start the server manually
+Also the curl request is done before the cli is started:
+```python
+info('*** Starting network\n')
+net.start()
+info('\nclient.cmd("time curl 10.0.0.251:80/9999"):\n')
+info(client.cmd("time curl 10.0.0.251:80/9999") + "\n")
+info('*** Running CLI\n')
+```
+This leads to the following output:
+```sh
+$ sudo python containernet_example_server_curl.py
+[...]
+client.cmd("time curl 10.0.0.251:80/9999"):
+10000
+
+real    0m0.694s
+user    0m0.000s
+sys     0m0.005s
+
+*** Running CLI
+*** Starting CLI:
+containernet> 
+```
