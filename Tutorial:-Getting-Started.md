@@ -370,4 +370,4 @@ Note the following changes:
 - of course we change the dimage argument to use the created images
 - keyword argument: ```ports=[80]``` , list of ports to publish, in this case with only one element 80
 - keyword argument: ```port_bindings={80: 80}```
-- argument dcmd="python app.py" make the server start after setting up the container, default is /bin/bash without this argument you will have to start the server manually
+- argument ```dcmd="python app.py"``` make the server start after setting up the container, default is /bin/bash, without this argument you will have to start the server manually
