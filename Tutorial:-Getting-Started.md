@@ -166,7 +166,13 @@ The containers must have iperf, telnet and telnetd installed, which is not inclu
 As mentioned above, in such case first we have to clean up with ```sudo mn -c```.
 
 ## Custom image
-Let's create our own Docker image which will contain what is needed. If you are not familiar with Docker, maybe first you want to checkout the according [Get Started Article](https://docs.docker.com/get-started/). Short summary of what to do: first we create a "Dockerfile", which some kind of descriptor of the image to create. Then from this Dockerfile we create the image and modify our script to use it. Our Dockerfile:
+Let's create our own Docker image which will contain what is needed. If you are not familiar with Docker, maybe first you want to checkout the according [Get Started Article](https://docs.docker.com/get-started/). Short summary of what to do: first we create a "Dockerfile", which is some kind of descriptor of the image to create. Then from this Dockerfile we create the image and modify our script to use it.
+Docker containers used in Containernet must fullfill [certain requirements](https://github.com/containernet/containernet/wiki/Container-Requirements-and-Compatibility). It has to have following packages installed:
+- net-tools
+- iputils-ping
+- iproute2
+And for using iperf we also install telnet telnetd and iperf.
+Our Dockerfile:
 ```
 # parent image
 FROM ubuntu:trusty
