@@ -404,3 +404,17 @@ sys     0m0.005s
 *** Starting CLI:
 containernet> 
 ```
+As you can see exposing ports includes two points - list and map them. You also can specify another protocol (default is tcp):
+```python
+ports=[(1111, 'udp'), 2222]
+port_bindings={'1111/udp': 4567, 2222: None}
+```
+One more note: There seems to be a small bug in docker-py (at least in the used version) that can cause the ordering of the port mapping to be mixed up. So you might need to try:
+```python
+ port_bindings={80:8888}
+```
+and
+```python
+ port_bindings={8888:80}
+```
+see also: https://docker-py.readthedocs.io/en/1.7.0/port-bindings/
