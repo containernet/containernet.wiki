@@ -96,6 +96,27 @@ You can also use the hostnames defined in script: ```d1 ping d2```
 
 Type ```help``` for more.
 
+| add_Docker argument | Description | Type | Default | Possible Values
+|---|---|---|---|---|
+| name | | str | No default, Argument is required |
+| ip | | str | '10.0.0.0' and counting up after every function call |
+| dcmd | containers CMD command | str | ```"/bin/bash"``` | ```"python run_server.py"```
+| dimage | Docker image | str | No default, Argument is required | tag or image ID
+| cpu_quota | | | ```-1``` |
+| cpu_period | | | ```None``` |
+| cpu_shares | | | ```None``` |
+| cpuset_cpus | | | ```None``` |
+| mem_limit | | | ```None``` |
+| memswap_limit | | | ```None``` |
+| environment | | | ```{}``` |
+| volumes | | | ```[]``` | ```["/home/user1/:/mnt/vol2:rw"]```
+| tmpfs | | | ```[]``` | ```["/home/vol1/:size=3G,uid=1000"]```
+| network_mode | | | ```None``` |
+| publish_all_ports | | bool | ```True``` |
+| port_bindings | key-value-pair represents a cointainers outer port binded to a port inside | dictionary | ```{}``` - no port_bindings |
+| ports | port numbers to use | list of integers | ```[]``` - no ports |
+| dns | | | ```[]``` |
+
 ### Interaction with Docker
 If you open another terminal and run ```docker ps``` and ```docker container ls``` while the script is running you will see the created containers and processes.
 ```sh
