@@ -235,7 +235,7 @@ $ sudo python containernet_example.py
 *** Starting CLI:
 containernet> 
 ```
-**Note - case of error: iperf: `Telnet not found`**
+**Note - case of error: iperf: `Telnet not found`**  
 Symptom: When running `net.iperf((d1,d2))` an error is encountered of the form: `Telnet not found`. 
 This is requires two changes work-around. 
 The first is that the containers must have `iperf`, `telnet` and `telnetd` installed.
