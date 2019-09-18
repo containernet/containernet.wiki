@@ -2,13 +2,13 @@
 
 ---
 
-- [Getting Started](#getting-started)
-  * [Create a custom topology](#create-a-custom-topology)
-    + [Interaction with Docker](#interaction-with-docker)
-    + [Case of error during execution](#case-of-error-during-execution)
-  * [Custom image](#custom-image)
-  * [Blocked command line and multiple terminals](#blocked-command-line-and-multiple-terminals)
-  * [Client-Server Example](#client-server-example)
+- [Create a custom topology](#create-a-custom-topology)
+  * [Interaction with Docker](#interaction-with-docker)
+  * [Case of error during execution](#case-of-error-during-execution)
+- [Custom image](#custom-image)
+  * [Note: Error: iperf: Telnet not found](#note--error--iperf--telnet-not-found)
+- [Blocked command line and multiple terminals](#blocked-command-line-and-multiple-terminals)
+- [Client-Server Example](#client-server-example)
 
 ---
 
@@ -148,7 +148,7 @@ net.iperf([d1, d2])
 ```
 As function mininet.net.Mininet.ping uses the bash command ping, function mininet.net.Mininet.iperf uses iperf.
 Executing the script gives an error:
-```python
+```sh
 *** Adding controller
 *** Adding docker containers
 d1: kwargs {'ip': '10.0.0.251'}
@@ -235,9 +235,8 @@ $ sudo python containernet_example.py
 *** Starting CLI:
 containernet> 
 ```
-**Note - case of error: iperf: `Telnet not found`**  
+### Note: Error: iperf: Telnet not found
 Symptom: When running `net.iperf((d1,d2))` an error is encountered of the form: `Telnet not found`. 
-This is requires two changes work-around. 
 The first is that the containers must have `iperf`, `telnet` and `telnetd` installed.
 The second is that using other ubuntu docker images may also have other requirements.
 It is possible that the `inetd` service must be started manually on each container.
@@ -257,7 +256,7 @@ RUN apt update && apt install -y \
 ```
 
 Example test code:
-```
+```python
 from mininet.net import Containernet
 from mininet.node import Controller
 from mininet.cli import CLI
