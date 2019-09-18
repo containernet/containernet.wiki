@@ -1,5 +1,17 @@
 # Getting Started
 
+---
+
+- [Getting Started](#getting-started)
+  * [Create a custom topology](#create-a-custom-topology)
+    + [Interaction with Docker](#interaction-with-docker)
+    + [Case of error during execution](#case-of-error-during-execution)
+  * [Custom image](#custom-image)
+  * [Blocked command line and multiple terminals](#blocked-command-line-and-multiple-terminals)
+  * [Client-Server Example](#client-server-example)
+
+---
+
 Using Containernet is very similar to using Mininet with [custom topologies](http://mininet.org/walkthrough/#custom-topologies).
 
 ## Create a custom topology
