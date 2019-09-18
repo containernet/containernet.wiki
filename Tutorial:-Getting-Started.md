@@ -108,6 +108,8 @@ You can also use the hostnames defined in script: ```d1 ping d2```
 
 Type ```help``` for more.
 
+Three member functions of Containernet/Mininet class used here - addDocker, addSwitch, addLink are the main tools to create topologies. Their documentation is available [here](https://github.com/containernet/containernet/wiki/APIs).
+
 ### Interaction with Docker
 If you open another terminal and run ```docker ps``` and ```docker container ls``` while the script is running you will see the created containers and processes.
 ```sh
