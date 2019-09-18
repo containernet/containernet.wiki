@@ -430,7 +430,6 @@ info('*** Adding controller\n')
 net.addController('c0')
 info('*** Adding docker containers\n')
 server = net.addDocker('server', ip='10.0.0.251',
-                       ports=[80], port_bindings={80: 80},
                        dcmd="python app.py",
                        dimage="server_example:latest")
 client = net.addDocker('client', ip='10.0.0.252', dimage="curl_example:latest")
@@ -452,8 +451,6 @@ net.stop()
 ```
 Note the following changes:
 - of course we change the dimage argument to use the created images
-- keyword argument: ```ports=[80]``` , list of ports to publish, in this case with only one element 80
-- keyword argument: ```port_bindings={80: 80}```
 - argument ```dcmd="python app.py"``` make the server start after setting up the container, default is /bin/bash, without this argument you will have to start the server manually
 Also the curl request is done before the cli is started:
 ```python
@@ -478,7 +475,8 @@ sys     0m0.005s
 *** Starting CLI:
 containernet> 
 ```
-As you can see exposing ports includes two points - list and map them. You also can specify another protocol (default is tcp):
+**_TODO port publish and bind_**
+You also can specify another protocol (default is tcp):
 ```python
 ports=[(1111, 'udp'), 2222]
 port_bindings={'1111/udp': 4567, 2222: None}
