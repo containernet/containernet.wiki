@@ -24,4 +24,11 @@
 
 Note for arguments `mac` and `cores`:
 * macs can be set automaticaly, if `Containernet_obj.autoSetMacs == True` (which is by default False). Otherwise attribute does not exist if not set explitcitly
-* cores can be set automaticaly, if `Containernet_obj.autoPinCpus == True` (which is by default False). Otherwise attribute does not exist -
+* cores can be set automaticaly, if `Containernet_obj.autoPinCpus == True` (which is by default False). Otherwise attribute does not exist
+
+# Other
+## addLink
+[addLink Documentation](http://mininet.org/api/classmininet_1_1net_1_1Mininet.html#ae01361739c8c8a4ab26a6bf12517d541)
+## addSwitch
+[addSwitch Documentation](http://mininet.org/api/classmininet_1_1net_1_1Mininet.html#ae4dee4ab63ee9d46bbf3d069dbe9ebbb)
+
