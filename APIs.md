@@ -1,4 +1,5 @@
-| add_Docker argument | Description | Type | Default | Possible Values
+# Function Containernet.addDocker
+| argument | Description | Type | Default | Possible Values
 |---|---|---|---|---|
 | name | hostname of the container | str | No default, Argument is required |
 | ip | IP of the default inteface `hostname-eth0` | str | `'10.0.0.0'` and counting up after every function call | e. g. `"10.0.0.251"`
