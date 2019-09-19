@@ -1,10 +1,10 @@
 | add_Docker argument | Description | Type | Default | Possible Values
 |---|---|---|---|---|
 | name | hostname of the container | str | No default, Argument is required |
-| ip | IP of the default inteface `hostname-eth0` | str | `'10.0.0.0'`<br>and counting up<br>after every function call | e. g. `"10.0.0.251"`
-| mac | mac address of the default inteface | str | does not exist, see below | e. g. `"00:00:00:00:00:01"`
+| ip | IP of the default inteface `hostname-eth0` | str | `'10.0.0.0'` and counting up after every function call | e. g. `"10.0.0.251"`
+| mac | mac address of the default inteface | str | does not exist, see below | e. g.<br>`"00:00:00:00:00:01"`
 | cores | | str | does not exist, see below  |
-| dcmd | containers CMD command | str | ```"/bin/bash"``` | e. g. ```"python run_server.py"```
+| dcmd | containers CMD command | str | ```"/bin/bash"``` | e. g.<br>```"python run_server.py"```
 | dimage | Docker image | str | No default, Argument is required | tag or image ID
 | cpu_quota | Limit CPU CFS (Completely Fair Scheduler) quota | int | ```-1``` |
 | cpu_period | Limit CPU CFS (Completely Fair Scheduler) period | int | ```None``` |
