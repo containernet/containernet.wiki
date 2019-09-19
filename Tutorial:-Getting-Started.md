@@ -456,15 +456,15 @@ Also the curl request is done before the cli is started:
 ```python
 info('*** Starting network\n')
 net.start()
-info('\nclient.cmd("time curl 10.0.0.251:80/9999"):\n')
-info(client.cmd("time curl 10.0.0.251:80/9999") + "\n")
+info('\nclient.cmd("time curl 10.0.0.251/9999"):\n')
+info(client.cmd("time curl 10.0.0.251/9999") + "\n")
 info('*** Running CLI\n')
 ```
 This leads to the following output:
 ```sh
 $ sudo python containernet_example_server_curl.py
 [...]
-client.cmd("time curl 10.0.0.251:80/9999"):
+client.cmd("time curl 10.0.0.251/9999"):
 10000
 
 real    0m0.694s
@@ -475,7 +475,7 @@ sys     0m0.005s
 *** Starting CLI:
 containernet> 
 ```
-**_TODO port publish and bind_**
+### Port bindings
 You also can specify another protocol (default is tcp):
 ```python
 ports=[(1111, 'udp'), 2222]
