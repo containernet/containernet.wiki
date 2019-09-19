@@ -522,7 +522,8 @@ and
 see also: https://docker-py.readthedocs.io/en/1.7.0/port-bindings/
 
 ### Volumes
-[Volumes](https://docs.docker.com/storage/volumes/)
+If you are not familiar with docker volumes, see here [Volumes](https://docs.docker.com/storage/volumes/). However, a volume is memory which can be shared between multiple containers and the host and after stopping the containers the the volume and its content remains in the host filesystem.  
+  
 Use keyword argument ```volumes``` for addDocker function call. It must have the format  
 ```<docker_volume>:<container_directory>:<options>``` or  
 ```<host_directory>:<container_directory>:<options>```.  
