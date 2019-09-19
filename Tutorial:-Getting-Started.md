@@ -550,7 +550,7 @@ vol1
 ```
 All directories must be absolute. Possible options are ```rw``` - read/write (default) and ```ro``` - read-only, see [here](https://docs.docker.com/storage/volumes/) for more.
 
-### Set an enviroment variable
+### Set an environment variable
 ```python
 d1 = net.addDocker('d1', 
         ip='10.0.0.251’,
@@ -567,10 +567,12 @@ containernet> d1 echo $var2
 
 ### Set a mac address
 
-```sh
-d2 = net.addDocker('d2', ip='10.0.0.252', mac="00:00:00:00:00:02", dimage="ubuntu:trusty")
-```
+At first it is possible to set a mac address to the default interface `host-eth0`, which Containernet creates together with the container. That can be done by adding the keyword argument mac to the function call:
 ```python
+d1 = net.addDocker('d2', ip='10.0.0.251', mac="00:00:00:00:00:02", dimage="ubuntu:trusty")
+```
+CN-CLI
+```sh
 containernet> d1 ifconfig
 d1-eth0   Link encap:Ethernet  HWaddr 00:00:00:00:00:02  
           inet addr:10.0.0.251  Bcast:0.0.0.0  Mask:255.0.0.0
@@ -580,11 +582,14 @@ d1-eth0   Link encap:Ethernet  HWaddr 00:00:00:00:00:02
           collisions:0 txqueuelen:1000 
           RX bytes:280 (280.0 B)  TX bytes:280 (280.0 B)
 ```
+If an additional interface must be created, the function call of addLink must be modified. Here the keyword arguments are `addr1` and `àddr2`. In this example `addr2` would be the mac on the side of s2.
 ```python
 net.addLink(d1, s2, params1={"ip": "192.168.1.1/24"}, addr1="00:00:00:00:00:01")
 ```
+But note, that the ip of the interface has to be passed in an separate dictionary unter the keyword argument `params1`. The same on the side of `s2` under `params2`.  
+CN-CLI:
 ```sh
-d1-eth0   Link encap:Ethernet  HWaddr 82:5f:93:93:55:a2  
+d1-eth0   Link encap:Ethernet  HWaddr 00:00:00:00:00:02 
           inet addr:10.0.0.251  Bcast:0.0.0.0  Mask:255.0.0.0
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:20 errors:0 dropped:0 overruns:0 frame:0
