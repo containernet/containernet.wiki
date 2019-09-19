@@ -476,6 +476,30 @@ sys     0m0.005s
 containernet> 
 ```
 ### Port bindings
+As you can see containers do not need published and binded ports to communicate to each other. But it will be needed to have access to them from outside. It is done by first listing ports and second binding ports. Example:
+```python
+server = net.addDocker('server', ip='10.0.0.251',
+                       ports=[80], port_bindings={80: 80},
+                       dcmd="python app.py",
+                       dimage="server_example:latest")
+```
+Modifying the above example like this allows for example make the curl-request from another terminal or the browser.
+Terminal 1:
+```sh
+$ sudo python containernet_example_server_curl.py 
+[...]
+containernet>
+```
+Terminal 2:
+```sh
+$ docker ps
+CONTAINER ID        IMAGE                   COMMAND             CREATED             STATUS              PORTS                NAMES
+0bf9816acacd        curl_example:latest     "/bin/bash"         10 seconds ago      Up 7 seconds                             mn.client
+a4bd0414399e        server_example:latest   "python app.py"     14 seconds ago      Up 11 seconds       0.0.0.0:80->80/tcp   mn.server
+$ curl localhost:80/9999
+10000
+```
+Note that we do not use the ip ```10.0.0.251```, because we access the docker directly. ```10.0.0.251``` is not reachable.
 You also can specify another protocol (default is tcp):
 ```python
 ports=[(1111, 'udp'), 2222]
