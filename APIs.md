@@ -6,16 +6,22 @@
 | cores | | str | can be set automaticaly, if Containernet_obj.autoPinCpus == True (which is by default False). Otherwise attribute does not exist - no default |
 | dcmd | containers CMD command | str | ```"/bin/bash"``` | e. g. ```"python run_server.py"```
 | dimage | Docker image | str | No default, Argument is required | tag or image ID
-| cpu_quota | | | ```-1``` |
-| cpu_period | | | ```None``` |
-| cpu_shares | | | ```None``` |
-| cpuset_cpus | | | ```None``` |
-| mem_limit | | | ```None``` |
-| memswap_limit | | | ```None``` |
+| cpu_quota | Limit CPU CFS (Completely Fair Scheduler) quota | int | ```-1``` |
+| cpu_period | Limit CPU CFS (Completely Fair Scheduler) period | int | ```None``` |
+| cpu_shares | CPU shares (relative weight) | int | ```None``` |
+| cpuset_cpus | CPUs in which to allow execution | str | ```None``` |
+| mem_limit | Memory limit | str or int | ```None``` |
+| memswap_limit | Total memory (memory + swap), -1 to | str or int | ```None``` |
 | environment | Set environment variables | dict | ```{}``` | `{"var1": "value1", "var2": 5}`
 | volumes | See [Docker: Volumes](https://docs.docker.com/storage/volumes/) and [CN-Wiki: Getting Started: Volumes](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#volumes). | list of strs | ```[]``` | e. g. ```["/home/user1/:/mnt/vol2:rw"]```, ```["volume1:/mnt/vol2:rw"]``` 
-| tmpfs | | | ```[]``` | e. g. ```["/home/vol1/:size=3G,uid=1000"]```
-| network_mode | | | ```None``` |
+| tmpfs | Temporary filesystems to mount, as a dictionary mapping a path inside the container to options for that path | list | ```[]``` | e. g. ```["/home/vol1/:size=3G,uid=1000"]```
+| network_mode | One of:
+                - ``bridge`` Create a new network stack for the container on
+                  on the bridge network.
+                - ``none`` No networking for this container.
+                - ``container:<name|id>`` Reuse another container's network
+                  stack.
+                - ``host`` Use the host network stack. | | ```None``` |
 | publish_all_ports | | bool | ```True``` | `True` or `False`
 | port_bindings | key-value-pair represents a cointainers outer port binded to a port inside | dictionary | ```{}``` - no port_bindings | e. g. {80: 8000, 5001:5001} 
 | ports | port numbers to use | list of integers | ```[]``` - no ports | e. g. [80, 5001]
