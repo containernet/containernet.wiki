@@ -9,6 +9,10 @@
   * [Note: Error: iperf: Telnet not found](#note--error--iperf--telnet-not-found)
 - [Blocked command line and multiple terminals](#blocked-command-line-and-multiple-terminals)
 - [Client-Server Example](#client-server-example)
+- [More docker options](#more-docker-options)
+  * [Port bindings](#port-bindings)
+  * [Volumes](#volumes)
+  * [Set a mac address](#set-a-mac-address)
 
 ---
 
@@ -475,6 +479,7 @@ sys     0m0.005s
 *** Starting CLI:
 containernet> 
 ```
+## More docker options
 ### Port bindings
 As you can see containers do not need published and binded ports to communicate to each other. But it will be needed to have access to them from outside. It is done by first listing ports and second binding ports. Example:
 ```python
@@ -514,3 +519,31 @@ and
  port_bindings={8888:80}
 ```
 see also: https://docker-py.readthedocs.io/en/1.7.0/port-bindings/
+
+## Volumes
+[Volumes](https://docs.docker.com/storage/volumes/)
+Use keyword argument ```volumes``` for addDocker function call. It must have the format ```<docker_volume>:<container_directory>:<options>``` or ```<host_directory>:<container_directory>:<options>```. ```options``` are optional can be ignored. Let's try format 1:
+```python
+d1 = net.addDocker('d1', volumes=["vol1:/home/vol1"], ip='10.0.0.251', dimage="ubuntu:trusty")
+d2 = net.addDocker('d2', volumes=["vol1:/home/vol1"], ip='10.0.0.252', dimage="ubuntu:trusty")
+```
+This uses a docker volume, or creates one, if it does not exist:
+```
+$ docker volume ls
+DRIVER              VOLUME NAME
+local               vol1
+```
+Format 2 creates a directory on the host machine (or uses an existing one), which is not registered by docker:
+```python
+net.addDocker('d2', volumes=["/home/:/home/vol1"], ip='10.0.0.252', dimage="ubuntu:trusty")
+```
+Terminal:
+```sh
+$ docker volume ls
+DRIVER              VOLUME NAME
+$ ls /home/user/
+vol1
+```
+All directories must be absolute. Possible options are ```rw``` - read/write (default) and ```ro``` - read-only, see [here](https://docs.docker.com/storage/volumes/) for more.
+
+### Set a mac address
