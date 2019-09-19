@@ -520,9 +520,12 @@ and
 ```
 see also: https://docker-py.readthedocs.io/en/1.7.0/port-bindings/
 
-## Volumes
+### Volumes
 [Volumes](https://docs.docker.com/storage/volumes/)
-Use keyword argument ```volumes``` for addDocker function call. It must have the format ```<docker_volume>:<container_directory>:<options>``` or ```<host_directory>:<container_directory>:<options>```. ```options``` are optional can be ignored. Let's try format 1:
+Use keyword argument ```volumes``` for addDocker function call. It must have the format  
+```<docker_volume>:<container_directory>:<options>``` or  
+```<host_directory>:<container_directory>:<options>```.  
+```options``` are optional and can be ignored. Let's try format 1:
 ```python
 d1 = net.addDocker('d1', volumes=["vol1:/home/vol1"], ip='10.0.0.251', dimage="ubuntu:trusty")
 d2 = net.addDocker('d2', volumes=["vol1:/home/vol1"], ip='10.0.0.252', dimage="ubuntu:trusty")
@@ -546,4 +549,53 @@ vol1
 ```
 All directories must be absolute. Possible options are ```rw``` - read/write (default) and ```ro``` - read-only, see [here](https://docs.docker.com/storage/volumes/) for more.
 
+### Set an enviroment variable
+```python
+d1 = net.addDocker('d1', 
+        ip='10.0.0.251’,
+        dimage="ubuntu:trusty”,
+        environment={"var1": "value1", "var2": 5})
+```
+CN - CLI:
+```sh
+containernet> d1 echo $var1
+value1
+containernet> d1 echo $var2
+5
+```
+
 ### Set a mac address
+
+```sh
+d2 = net.addDocker('d2', ip='10.0.0.252', mac="00:00:00:00:00:02", dimage="ubuntu:trusty")
+```
+```python
+containernet> d1 ifconfig
+d1-eth0   Link encap:Ethernet  HWaddr 00:00:00:00:00:02  
+          inet addr:10.0.0.251  Bcast:0.0.0.0  Mask:255.0.0.0
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:4 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:4 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:280 (280.0 B)  TX bytes:280 (280.0 B)
+```
+```python
+net.addLink(d1, s2, params1={"ip": "192.168.1.1/24"}, addr1="00:00:00:00:00:01")
+```
+```sh
+d1-eth0   Link encap:Ethernet  HWaddr 82:5f:93:93:55:a2  
+          inet addr:10.0.0.251  Bcast:0.0.0.0  Mask:255.0.0.0
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:20 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:3 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:2652 (2.6 KB)  TX bytes:126 (126.0 B)
+
+d1-eth1   Link encap:Ethernet  HWaddr 00:00:00:00:00:01  
+          inet addr:192.168.1.1  Bcast:0.0.0.0  Mask:255.255.255.0
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:23 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:2778 (2.7 KB)  TX bytes:0 (0.0 B)
+```
