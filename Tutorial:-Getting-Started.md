@@ -12,6 +12,7 @@
 - [More docker options](#more-docker-options)
   * [Port bindings](#port-bindings)
   * [Volumes](#volumes)
+  * [Set an environment variable](#set-an-environment-variable)
   * [Set a mac address](#set-a-mac-address)
 
 ---
