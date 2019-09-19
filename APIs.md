@@ -2,8 +2,8 @@
 |---|---|---|---|---|
 | name | hostname of the container | str | No default, Argument is required |
 | ip | IP of the default inteface `hostname-eth0` | str | `'10.0.0.0'` and counting up after every function call | e. g. `"10.0.0.251"`
-| mac | mac address of the default inteface | str | macs can be set automaticaly, if Containernet_obj.autoSetMacs == True (which is by default False). Otherwise attribute does not exist - no default | e. g. `"00:00:00:00:00:01"`
-| cores | | str | can be set automaticaly, if Containernet_obj.autoPinCpus == True (which is by default False). Otherwise attribute does not exist - no default |
+| mac | mac address of the default inteface | str | does not exist, see below | e. g. `"00:00:00:00:00:01"`
+| cores | | str | does not exist, see below  |
 | dcmd | containers CMD command | str | ```"/bin/bash"``` | e. g. ```"python run_server.py"```
 | dimage | Docker image | str | No default, Argument is required | tag or image ID
 | cpu_quota | Limit CPU CFS (Completely Fair Scheduler) quota | int | ```-1``` |
@@ -20,3 +20,7 @@
 | port_bindings | key-value-pair represents a containers outer port binded to a port inside | dictionary | ```{}``` - no port_bindings | e. g. {80: 8000, 5001:5001} 
 | ports | port numbers to use | list of integers | ```[]``` - no ports | e. g. [80, 5001]
 | dns | Set custom DNS servers. | list | ```[]``` |
+
+Note for arguments `mac` and `cores`:
+* macs can be set automaticaly, if Containernet_obj.autoSetMacs == True (which is by default False). Otherwise attribute does not exist if not set explitcitly
+* cores can be set automaticaly, if Containernet_obj.autoPinCpus == True (which is by default False). Otherwise attribute does not exist -
