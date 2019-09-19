@@ -12,7 +12,7 @@
 | cpuset_cpus | | | ```None``` |
 | mem_limit | | | ```None``` |
 | memswap_limit | | | ```None``` |
-| environment | Set environment variables with a dict: key=<variablename:str>, values=<value of variable> | dict | ```{}``` | `{"var1": "value1", "var2": 5}`
+| environment | Set environment variables | dict | ```{}``` | `{"var1": "value1", "var2": 5}`
 | volumes | See [Docker: Volumes](https://docs.docker.com/storage/volumes/) and [CN-Wiki: Getting Started: Volumes](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#volumes). | list of strs | ```[]``` | e. g. ```["/home/user1/:/mnt/vol2:rw"]```, ```["volume1:/mnt/vol2:rw"]``` 
 | tmpfs | | | ```[]``` | e. g. ```["/home/vol1/:size=3G,uid=1000"]```
 | network_mode | | | ```None``` |
