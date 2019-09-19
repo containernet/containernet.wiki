@@ -17,6 +17,6 @@
 | tmpfs | | | ```[]``` | e. g. ```["/home/vol1/:size=3G,uid=1000"]```
 | network_mode | | | ```None``` |
 | publish_all_ports | | bool | ```True``` | `True` or `False`
-| port_bindings | key-value-pair represents a cointainers outer port binded to a port inside | dictionary | ```{}``` - no port_bindings |
-| ports | port numbers to use | list of integers | ```[]``` - no ports |
+| port_bindings | key-value-pair represents a cointainers outer port binded to a port inside | dictionary | ```{}``` - no port_bindings | e. g. {80: 8000, 5001:5001} 
+| ports | port numbers to use | list of integers | ```[]``` - no ports | e. g. [80, 5001]
 | dns | | | ```[]``` |
