@@ -15,7 +15,7 @@
 | environment | Set environment variables | dict | ```{}``` | `{"var1": "value1", "var2": 5}`
 | volumes | See [Docker: Volumes](https://docs.docker.com/storage/volumes/) and [CN-Wiki: Getting Started: Volumes](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#volumes). | list of strs | ```[]``` | e. g. ```["/home/user1/:/mnt/vol2:rw"]```, ```["volume1:/mnt/vol2:rw"]``` 
 | tmpfs | Temporary filesystems to mount, as a dictionary mapping a path inside the container to options for that path | list | ```[]``` | e. g. ```["/home/vol1/:size=3G,uid=1000"]```
-| network_mode | One of:<br>-``bridge`` Create a new network stack for the container on the bridge network.<br>- ``none`` No networking for this container.<br>- ``container:<name\|id>`` Reuse another container's network stack.<br>- ``host`` Use the host network stack. | str | ```None``` | `bridge`,<br>`none`,<br>`container:<name\|id>` and<br>`host`
+| network_mode | -``bridge`` Create a new network stack for the container on the bridge network.<br>- ``none`` No networking for this container.<br>- ``container:<name\|id>`` Reuse another container's network stack.<br>- ``host`` Use the host network stack. | str | ```None``` | `bridge`,<br>`none`,<br>`container:<name\|id>` and<br>`host`
 | publish_all_ports | | bool | ```True``` | `True` or `False`
 | port_bindings | key-value-pair represents a containers outer port binded to a port inside | dictionary | ```{}``` - no port_bindings | e. g. {80: 8000, 5001:5001} 
 | ports | port numbers to use | list of integers | ```[]``` - no ports | e. g. [80, 5001]
