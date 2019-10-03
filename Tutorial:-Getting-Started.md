@@ -6,7 +6,7 @@
   * [Interaction with Docker](#interaction-with-docker)
   * [Case of error during execution](#case-of-error-during-execution)
 - [Custom image](#custom-image)
-  * [Note: Error: iperf: Telnet not found](#note--error--iperf--telnet-not-found)
+  * [Note - Error - iperf - Telnet not found](#note---error---iperf---telnet-not-found)
 - [Blocked command line and multiple terminals](#blocked-command-line-and-multiple-terminals)
 - [Client-Server Example](#client-server-example)
 - [More docker options](#more-docker-options)
@@ -240,7 +240,7 @@ $ sudo python containernet_example.py
 *** Starting CLI:
 containernet> 
 ```
-### Note: Error: iperf: Telnet not found
+### Note - Error - iperf - Telnet not found
 Symptom: When running `net.iperf((d1,d2))` an error is encountered of the form: `Telnet not found`. 
 The first is that the containers must have `iperf`, `telnet` and `telnetd` installed.
 The second is that using other ubuntu docker images may also have other requirements.
