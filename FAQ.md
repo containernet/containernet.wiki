@@ -66,3 +66,21 @@ d1 = net.addDocker('d1',
         dimage="ubuntu:trusty”,
         environment={"var1": "value1", "var2": 5})
 ```
+
+
+### How to set IPC/devices properties in the containers?
+
+see [this example](https://github.com/containernet/containernet/blob/ce836643841db23b977d2699da74983f61f0f15d/examples/containernet_example_ipc.py#L17).
+
+```python
+d1 = net.addDocker(
+    'd1', ip='10.0.0.251',
+    dimage="ubuntu:trusty",
+    ipc_mode="shareable",
+    devices=["/dev/net/tun"])  # share IPC
+d2 = net.addDocker(
+    'd2', ip='10.0.0.252',
+    dimage="ubuntu:trusty",
+    ipc_mode="container:mn.d1",
+    devices=["/dev/net/tun"])  # use IPC of other container
+```
