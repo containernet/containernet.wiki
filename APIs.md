@@ -21,6 +21,7 @@
 | port_bindings | key-value-pair represents a containers outer port binded to a port inside | dictionary | ```{}``` - no port_bindings | e. g. {80: 8000, 5001:5001} 
 | ports | port numbers to use | list of integers | ```[]``` - no ports | e. g. [80, 5001]
 | dns | Set custom DNS servers. | list | ```[]``` |
+| build_params | Passed to build function of the Docker-Low-level-API. Any parameters of that function can be set in this dict. See https://docker-py.readthedocs.io/en/stable/api.html#module-docker.api.build | dict | ```{}``` | ```{"dockerfile": "Dockerfile.server", <br> "path": example_containers/image1/}```
 
 Note for arguments `mac` and `cores`:
 * macs can be set automaticaly, if `Containernet_obj.autoSetMacs == True` (which is by default False). Otherwise attribute does not exist if not set explitcitly
