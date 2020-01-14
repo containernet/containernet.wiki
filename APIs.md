@@ -27,5 +27,11 @@ Note for arguments `mac` and `cores`:
 * macs can be set automaticaly, if `Containernet_obj.autoSetMacs == True` (which is by default False). Otherwise attribute does not exist if not set explitcitly
 * cores can be set automaticaly, if `Containernet_obj.autoPinCpus == True` (which is by default False). Otherwise attribute does not exist
 
+Note for argument `build_params`:
+* if `"path"` is not set `build_params` will be ignored, as it is not set
+* `build_params["tag"]` is not set, it is set to `dimage`
+* in current version it works only with tags, not with image IDs, so either `dimage` or `build_params["tag"]` must be set, otherwise an error will be raised
+* `build_params["tag"]` overwrites `dimage`
+
 Documentation of addLink, addSwitch and other: https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#creating
 
