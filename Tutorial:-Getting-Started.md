@@ -299,6 +299,16 @@ net.stop()
 
 The other thing to note is that by default the test uses port 5001, which is not open by default, however port 23 does work.
 
+### Build and rebuild images automatically
+
+Function addDocker has parameter ```build_params```, which allows building docker images directly from your Python-based topology.
+```
+d3 = net.addDocker("d3", ip='10.0.0.253',
+                   dimage="webserver_curl_test",
+                   build_params={"dockerfile": "Dockerfile.iperf",
+                                 "path": ~/"containernet/examples/example-containers"})
+```
+Default value of ```build_params``` is ```{}```. The build process starts if the dict contains "path", otherwise it will be ignored. The image will be rebuilt everytime you start the script. The dict is passed to build function of the Docker-Low-level-API. Any parameters of that function can be set in this dict. In current version it works only with tags, not with image IDs, so either `dimage` or `build_params["tag"]` must be set, otherwise an error will be raised. See its documentation: https://docker-py.readthedocs.io/en/stable/api.html#module-docker.api.build.
 
 ## Blocked command line and multiple terminals
 If you try to use iperf from command line, you will notice, that activating the iperf server blocks the terminal:
