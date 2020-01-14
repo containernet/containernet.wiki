@@ -32,6 +32,7 @@ Note for argument `build_params`:
 * `build_params["tag"]` is not set, it is set to `dimage`
 * in current version it works only with tags, not with image IDs, so either `dimage` or `build_params["tag"]` must be set, otherwise an error will be raised
 * `build_params["tag"]` overwrites `dimage`
+* if the Dockerfile is not named just `Dockerfile`, `build_params["dockerfile"]` must be set
 
 Documentation of addLink, addSwitch and other: https://github.com/mininet/mininet/wiki/Introduction-to-Mininet#creating
 
