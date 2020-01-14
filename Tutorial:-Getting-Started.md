@@ -334,7 +334,7 @@ Successfully tagged webserver_curl:latest
 d3: kwargs {'ip': '10.0.0.253'}
 d3: update resources {'cpu_quota': -1}
 ```
-Default value of ```build_params``` is ```{}```. The build process starts if the dict contains "path", otherwise it will be ignored. The image will be rebuilt everytime you start the script. The dict is passed to build function of the Docker-Low-level-API. Any parameters of that function can be set in this dict. In current version it works only with tags, not with image IDs, so either `dimage` or `build_params["tag"]` must be set, otherwise an error will be raised. See its documentation: https://docker-py.readthedocs.io/en/stable/api.html#module-docker.api.build.
+Default value of ```build_params``` is ```{}```. The build process starts if the dict contains "path", otherwise it will be ignored. The image will be rebuilt every time you start the script. The dict is passed to build function of the Docker-Low-level-API. Any parameters of that function can be set in this dict. In current version it works only with tags, not with image IDs, so either `dimage` or `build_params["tag"]` must be set, otherwise an error will be raised. See its documentation: https://docker-py.readthedocs.io/en/stable/api.html#module-docker.api.build. See also [the API doc](https://github.com/containernet/containernet/wiki/APIs/_edit)
 
 ## Blocked command line and multiple terminals
 If you try to use iperf from command line, you will notice, that activating the iperf server blocks the terminal:
