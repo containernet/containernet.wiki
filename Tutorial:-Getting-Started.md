@@ -7,6 +7,7 @@
   * [Case of error during execution](#case-of-error-during-execution)
 - [Custom image](#custom-image)
   * [Note - Error - iperf - Telnet not found](#note---error---iperf---telnet-not-found)
+  * [Build and rebuild images automatically](#build-and-rebuild-images-automatically)
 - [Blocked command line and multiple terminals](#blocked-command-line-and-multiple-terminals)
 - [Client-Server Example](#client-server-example)
 - [More docker options](#more-docker-options)
@@ -301,12 +302,37 @@ The other thing to note is that by default the test uses port 5001, which is not
 
 ### Build and rebuild images automatically
 
-Function addDocker has parameter ```build_params```, which allows building docker images directly from your Python-based topology.
-```
+Function addDocker has parameter ```build_params```, which allows building docker images directly from your Python-based topology. Example:
+```python
 d3 = net.addDocker("d3", ip='10.0.0.253',
-                   dimage="webserver_curl_test",
-                   build_params={"dockerfile": "Dockerfile.iperf",
-                                 "path": ~/"containernet/examples/example-containers"})
+                   dimage="webserver_curl",
+                   build_params={"dockerfile": "Dockerfile.server",
+                                 "path": "containernet/examples/example-containers/webserver_curl"})
+```
+Output:
+```sh
+Docker image built. Output:
+Step 1/6 : FROM python:2.7-slim
+ ---> 772727e1e204
+Step 2/6 : WORKDIR /app
+ ---> Using cache
+ ---> 4768324d62ee
+Step 3/6 : COPY . /app
+ ---> Using cache
+ ---> a19add0368fa
+Step 4/6 : RUN apt-get update && apt-get install -y     net-tools     iputils-ping     iproute2     curl
+ ---> Using cache
+ ---> a56b6cfc769c
+Step 5/6 : RUN pip install -r requirements.txt
+ ---> Using cache
+ ---> 1fe0677ba6b9
+Step 6/6 : CMD ["python", "app.py"]
+ ---> Using cache
+ ---> 17b76fb9f565
+Successfully built 17b76fb9f565
+Successfully tagged webserver_curl:latest
+d3: kwargs {'ip': '10.0.0.253'}
+d3: update resources {'cpu_quota': -1}
 ```
 Default value of ```build_params``` is ```{}```. The build process starts if the dict contains "path", otherwise it will be ignored. The image will be rebuilt everytime you start the script. The dict is passed to build function of the Docker-Low-level-API. Any parameters of that function can be set in this dict. In current version it works only with tags, not with image IDs, so either `dimage` or `build_params["tag"]` must be set, otherwise an error will be raised. See its documentation: https://docker-py.readthedocs.io/en/stable/api.html#module-docker.api.build.
 
