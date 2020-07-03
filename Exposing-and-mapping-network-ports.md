@@ -1,5 +1,7 @@
 If you want to expose and map network ports to the host machine using the Docker's management network, do:
 
+An example with a TCP port mapping.
+
 ```python
 d1 = net.addDocker('d1',
                    ip='10.0.0.251',
@@ -7,6 +9,18 @@ d1 = net.addDocker('d1',
                    ports=[80, 9999],
                    port_bindings={80:80, 9999:9999},
                    publish_all_ports=True)
+```
+
+An example with a UDP port mapping.
+
+```python
+d3 = net.addDocker(
+    'd1', 
+    ip='10.0.0.252', 
+    dimage="ubuntu:trusty",
+    port_bindings={'11000/udp': 5000},
+    ports=[(11000, 'udp')],
+    publish_all_ports=True)
 ```
 
 Note:
@@ -40,3 +54,9 @@ port_bindings={'1111/udp': 4567, 2222: None}
 ```
 
 see also: https://docker-py.readthedocs.io/en/1.7.0/port-bindings/
+
+And if you want to list all ports attached to all container run:
+
+```
+docker container ls --format "table {{.ID}}\t{{.Names}}\t{{.Ports}}" -a
+```
