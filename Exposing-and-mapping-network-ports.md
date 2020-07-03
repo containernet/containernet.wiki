@@ -18,8 +18,8 @@ d3 = net.addDocker(
     'd1', 
     ip='10.0.0.252', 
     dimage="ubuntu:trusty",
-    port_bindings={'11000/udp': 5000},
-    ports=[(11000, 'udp')],
+    port_bindings={'5000/udp':11000},
+    ports=[(5000, 'udp')],
     publish_all_ports=True)
 ```
 
