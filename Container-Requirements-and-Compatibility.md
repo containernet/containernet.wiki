@@ -11,8 +11,22 @@ Containers that should be executed within containernet need to fulfill the follo
 
 - [PR#104](https://github.com/containernet/containernet/pull/104) adds support for `ENTRYPOINT` fields in the Dockerfile.
 
+An example Dockerfile to build a `alpine:latest`, compatible container:
+
+```Dockerfile
+FROM alpine:latest
+  
+RUN apk add bash
+RUN apk add iperf
+```        
+
+To build a Dockerfile image run 
+```
+docker build . -t your_custom_image_name
+```
 
 An example Dockerfile to build a `ubuntu:xenial`-based, compatible container:
+
 ```Dockerfile
 FROM ubuntu:xenial
 MAINTAINER manuel.peuster@uni-paderborn.de
