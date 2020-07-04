@@ -25,7 +25,6 @@ RUN apk add --update --no-cache \
         iputils
 
 CMD /bin/bash
-~             
 ```        
 
 To build a Dockerfile image run 
