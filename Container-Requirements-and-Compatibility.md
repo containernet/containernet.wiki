@@ -16,10 +16,16 @@ An example Dockerfile to build a `alpine:latest`, compatible container:
 ```Dockerfile
 FROM alpine:latest
   
-RUN apk add bash
-RUN apk add iperf
-RUN apk add busybox-extras
-RUN apk add iproute2
+RUN apk add --update --no-cache \
+        bash \
+        tcpdump \
+        iperf \
+        busybox-extras \
+        iproute2 \
+        iputils
+
+CMD /bin/bash
+~             
 ```        
 
 To build a Dockerfile image run 
