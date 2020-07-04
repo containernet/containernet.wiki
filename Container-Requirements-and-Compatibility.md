@@ -18,6 +18,7 @@ FROM alpine:latest
   
 RUN apk add bash
 RUN apk add iperf
+apk add busybox-extras
 ```        
 
 To build a Dockerfile image run 
