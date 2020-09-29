@@ -585,7 +585,7 @@ DRIVER              VOLUME NAME
 $ ls /home/user/
 vol1
 ```
-All directories must be absolute. Possible options are ```rw``` - read/write (default) and ```ro``` - read-only, see [here](https://docs.docker.com/storage/volumes/) for more.
+All directories must be absolute. Possible options are ```rw``` - read/write (default) and ```ro``` - read-only, see [here](https://docs.docker.com/storage/volumes/) for more. Note that when running *containernet* inside a docker, the path shall be taken from the host filesystem and not from the filesystem inside the *containernet* docker.
 
 ### Set an environment variable
 ```python
