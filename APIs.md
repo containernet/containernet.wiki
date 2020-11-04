@@ -14,6 +14,7 @@
 | mem_limit | Memory limit | str or int | ```None``` |
 | memswap_limit | Total memory (memory + swap), -1 to | str or int | ```None``` |
 | environment | Set environment variables | dict | ```{}``` | `{"var1": "value1", "var2": 5}`
+| storage_opt | Storage driver options for the container (require [storage drivers](https://docs.docker.com/storage/storagedriver/select-storage-driver/)) | dict | `{}` | ```{"size": "2G"}```
 | volumes | See [Docker: Volumes](https://docs.docker.com/storage/volumes/) and [CN-Wiki: Getting Started: Volumes](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#volumes). | list of strs | ```[]``` | e. g. ```["/home/user1/:/mnt/vol2:rw"]```, ```["volume1:/mnt/vol2:rw"]``` 
 | tmpfs | Temporary filesystems to mount, as a dictionary mapping a path inside the container to options for that path | list | ```[]``` | e. g. ```["/home/vol1/:size=3G,uid=1000"]```
 | network_mode | -``bridge`` Create a new network stack for the container on the bridge network.<br>- ``none`` No networking for this container.<br>- ``container:<name\|id>`` Reuse another container's network stack.<br>- ``host`` Use the host network stack. | str | ```None``` | `bridge`,<br>`none`,<br>`container:<name\|id>` and<br>`host`
