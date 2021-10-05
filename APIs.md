@@ -18,10 +18,14 @@
 | volumes | See [Docker: Volumes](https://docs.docker.com/storage/volumes/) and [CN-Wiki: Getting Started: Volumes](https://github.com/containernet/containernet/wiki/Tutorial:-Getting-Started#volumes). | list of strs | ```[]``` | e. g. ```["/home/user1/:/mnt/vol2:rw"]```, ```["volume1:/mnt/vol2:rw"]``` 
 | tmpfs | Temporary filesystems to mount, as a dictionary mapping a path inside the container to options for that path | list | ```[]``` | e. g. ```["/home/vol1/:size=3G,uid=1000"]```
 | network_mode | -``bridge`` Create a new network stack for the container on the bridge network.<br>- ``none`` No networking for this container.<br>- ``container:<name\|id>`` Reuse another container's network stack.<br>- ``host`` Use the host network stack. | str | ```None``` | `bridge`,<br>`none`,<br>`container:<name\|id>` and<br>`host`
-| publish_all_ports | | bool | ```True``` | `True` or `False`
+| publish_all_ports | Publish all ports to the host. | bool | ```True``` | `True` or `False`
 | port_bindings | key-value-pair represents a containers outer port binded to a port inside | dictionary | ```{}``` - no port_bindings | e. g. {80: 8000, 5001:5001} 
 | ports | port numbers to use | list of integers | ```[]``` - no ports | e. g. [80, 5001]
 | dns | Set custom DNS servers. | list | ```[]``` |
+| ipc_mode | Set the IPC mode for the container. | str | ```None``` | See [Docker Reference](https://docs.docker.com/engine/reference/run/#ipc-settings---ipc).
+| devices | Expose host devices to the container, as a list of strings in the form `<path_on_host>:<path_in_container>:<cgroup_permissions>`. | list | `[]` | See [Docker Reference](https://docs.docker.com/engine/reference/run/#runtime-privilege-and-linux-capabilities).
+| cap_add | Add kernel capabilities. | list | `[]` | e.g. `["sys_admin", "mknod"]`
+| sysctls | Kernel parameters to set in the container. | dict | `{}` | See [Docker Reference](https://docs.docker.com/engine/reference/commandline/run/#configure-namespaced-kernel-parameters-sysctls-at-runtime).
 | build_params | Passed to build function of the Docker-Low-level-API. Any parameters of that function can be set in this dict. See https://docker-py.readthedocs.io/en/stable/api.html#module-docker.api.build | dict | ```{}``` | ```{"dockerfile": "Dockerfile.server", <br> "path": example_containers/image1/}```
 
 Note for arguments `mac` and `cores`:
