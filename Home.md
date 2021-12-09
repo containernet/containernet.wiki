@@ -86,6 +86,68 @@ The `ports` parameter tells Docker to open port `80` of the container and the `p
 
 For more granular options such as specifying the port protocol, refer to the corresponding [section in the Docker SDK for Python reference](https://docker-py.readthedocs.io/en/stable/api.html#docker.api.container.ContainerApiMixin.create_container).
 
+# Passing environment variables
+
+You can simply pass a dict of environment variables:
+
+```python
+d1 = net.addDocker("d1", 
+                   dimage="ubuntu:trusty”,
+                   environment={"var1": "value1", "var2": 5})
+```
+
+# Adding shared volumes
+
+Shared volumes are added the same way as with the normal Docker CLI:
+
+```python
+d1 = net.addDocker("d1",
+                   dimage="ubuntu:trusty",
+                   volumes=["/host/directory:/container/directory”)
+```
+
+# Manually setting MAC and IP addresses
+
+You can specify IP and MAC addresses for the default interface of a container like this:
+
+```python
+d2 = net.addDocker("d2", ip="10.0.0.252", mac="00:00:00:00:00:02", dimage="ubuntu:trusty")
+```
+
+If you want to assign them to a specific interface, use the following syntax:
+
+```python
+net.addLink(d1, s2, params1={"ip": "192.168.1.1/24"}, addr1="00:00:00:00:00:01”)
+```
+
+# Limiting the maximum memory
+
+To set the maximum memory the container can consume to 512mb and the maximum memory he can swap to disk to 1024mb, use:
+
+```python
+d1 = net.addDocker("d1", 
+                   dimage="ubuntu:trusty”,
+                   mem_limit="512m", 
+                   memswap_limit="1536m")
+```
+
+For more details refer to the [Docker reference on memory limits](https://docs.docker.com/config/containers/resource_constraints/#limit-a-containers-access-to-memory).
+
+# Setting IPC or devices properties
+
+See [this example](https://github.com/containernet/containernet/blob/ce836643841db23b977d2699da74983f61f0f15d/examples/containernet_example_ipc.py#L17).
+
+```python
+d1 = net.addDocker("d1", 
+                   dimage="ubuntu:trusty",
+                   ipc_mode="shareable",
+                   devices=["/dev/net/tun"])  # share IPC
+d2 = net.addDocker("d2",
+                   dimage="ubuntu:trusty",
+                   ipc_mode="container:mn.d1",
+                   devices=["/dev/net/tun"])  # use IPC of other container
+```
+
 # API
 
 ## Method `Containernet.addDocker`
