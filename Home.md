@@ -9,6 +9,8 @@ Containers that should be executed within Containernet should fulfill the follow
 * `ping` installed (e.g., Ubuntu `iputils-ping` package)
 * The main entry point script **must not** block the shell.
 
+**The `CMD` field in the Dockerfile is ignored.** The container will by default execute `/bin/bash`. You can overwrite this by passing `dcmd="..."` when adding a container to the network. Do this if you need to start a process (eg. `dcmd="python server.py"`).
+
 An example Dockerfile to build a `alpine:latest`, compatible container:
 
 ```Dockerfile
@@ -23,29 +25,6 @@ RUN apk add --update --no-cache \
         iputils
 
 CMD /bin/bash
-```
-
-An example Dockerfile to build a `ubuntu:xenial`-based, compatible container:
-
-```Dockerfile
-FROM ubuntu:xenial
-MAINTAINER manuel.peuster@uni-paderborn.de
-
-RUN apt-get update && apt-get install -y \
-    net-tools \
-    iputils-ping \
-    iproute
-
-CMD ./my_entry_point.sh
-```
-
-my_entry_point.sh:
-```bash
-#!/bin/bash
-
-echo "Starting the actual process ... "
-my-server-process &  # Mind the '&'
-echo "...done."
 ```
 
 ## Tested Images
