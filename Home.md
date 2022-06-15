@@ -38,8 +38,10 @@ The following base images have been tested with Containernet:
 | [`ubuntu:trusty`](https://github.com/containernet/containernet/blob/master/examples/example-containers/Dockerfile.ubuntu1404) | works | |
 | [`ubuntu:xenial`](https://github.com/containernet/containernet/blob/master/examples/example-containers/Dockerfile.ubuntu1604) | works | net-tools, iproute, iputils-ping |
 | [`ubuntu:bioinic`](https://github.com/containernet/containernet/blob/master/examples/example-containers/Dockerfile.ubuntu1804) | works | net-tools, iproute2, iputils-ping |
-| [`centos:6`](https://github.com/containernet/containernet/blob/master/examples/example-containers/Dockerfile.centos6)| works | net-tools, iputils |
+| [`ubuntu:focal`](https://github.com/containernet/containernet/blob/master/examples/example-containers/Dockerfile.ubuntu2004) | works | net-tools, iproute2, iputils-ping |
+| `centos:6` | deprecated (EOL) | net-tools, iputils |
 | [`centos:7`](https://github.com/containernet/containernet/blob/master/examples/example-containers/Dockerfile.centos7) | works | net-tools, iputils-ping |
+| [`centos:stream8`](https://github.com/containernet/containernet/blob/master/examples/example-containers/Dockerfile.centosstream8) | works | net-tools, iproute, iputils |
 | `cirros:latest` | incompatible (bash missing) |  |
 
 We are always looking for example container images that use other base images, e.g., other distributions or versions. To test and contribute your example container image, follow these steps:
